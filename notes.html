@@ -1,0 +1,35 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes - Manuel Gustavo Pinedo-Cuba</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="cv.html">Curriculum Vitae</a>
+  <a href="notes.html" class="current">Notes</a>
+</nav>
+
+<main>
+<h1>Notes</h1>
+<p class="subtitle">Technical notes on physics, mathematics, and scientific computing</p>
+
+<!-- This list is filled automatically with every note in the notes/ folder -->
+{% assign notes = site.pages | where: "layout", "note" | sort: "date" | reverse %}
+{% for note in notes %}
+<h2><a href="{{ note.url | remove_first: '/' }}">{{ note.title }}</a></h2>
+<p class="subtitle">{{ note.date | date: "%-d %B %Y" }}</p>
+<p>{{ note.description }}</p>
+{% endfor %}
+</main>
+
+<footer>© 2026 Manuel Gustavo Pinedo-Cuba</footer>
+
+</body>
+</html>

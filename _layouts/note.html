@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} - Manuel Gustavo Pinedo-Cuba</title>
+  <link rel="stylesheet" href="../style.css">
+
+  <!-- KaTeX: draws the formulas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body)"></script>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">Home</a>
+  <a href="../cv.html">Curriculum Vitae</a>
+  <a href="../notes.html" class="current">Notes</a>
+</nav>
+
+<main>
+<h1>{{ page.title }}</h1>
+<p class="subtitle">{{ page.date | date: "%-d %B %Y" }}</p>
+
+{% comment %}
+  Prepares the formulas before converting the Markdown (code blocks are left untouched):
+  - Jekyll only understands $$...$$, so inline $...$ is turned into $$...$$.
+  - Inside inline formulas, | becomes \vert so that it is not read as a table.
+{% endcomment %}
+{% capture text %}{% assign blocks = page.content | split: "```" %}{% for block in blocks %}{% assign is_code = forloop.index0 | modulo: 2 %}{% if is_code == 1 %}```{{ block }}```{% else %}{% assign parts = block | replace: "$$", "@@MATH@@" | split: "$" %}{% for part in parts %}{% assign is_math = forloop.index0 | modulo: 2 %}{% if is_math == 1 %}$${{ part | replace: "\|", "\Vert " | replace: "|", "\vert " }}$${% else %}{{ part | replace: "@@MATH@@", "$$" }}{% endif %}{% endfor %}{% endif %}{% endfor %}{% endcapture %}
+{{ text | markdownify }}
+
+<p><a href="../notes.html">← All notes</a></p>
+</main>
+
+<footer>© 2026 Manuel Gustavo Pinedo-Cuba</footer>
+
+</body>
+</html>
