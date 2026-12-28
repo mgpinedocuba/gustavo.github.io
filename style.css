@@ -49,6 +49,13 @@ ol { padding-left: 28px; }
 ol li { margin-bottom: 14px; padding-left: 6px; }
 ol li::marker { color: var(--accent); font-weight: bold; }
 
+/* Notes: wide formulas, code, tables and images */
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+pre { background: white; border: 1px solid #cfd4e2; border-radius: 6px; padding: 14px; overflow-x: auto; }
+main img { max-width: 100%; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #cfd4e2; padding: 6px 12px; }
+
 footer { text-align: center; padding: 24px 20px; color: #5a5f73; font-size: 0.9rem; }
 
 /* Phones */
